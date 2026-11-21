@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.20.0
+
+- Agents verify changes the way a user would. "Implementation verified" in `working-under-a-design-doc` now means the agent used each changed path in a running copy of the product, not only that checks pass. A new section, "Verify the change the way a user would", covers every auth state and role the change touches, realistic data (real-length values, existing records, empty states), the before and after of edits, and layout claims measured against their container rather than eyeballed. The agent runs it in the cheapest environment that runs the real code, usually a local build on a copy of a development database with a test account it creates, and records a `test` entry per path with screenshots attached. Anything it couldn't exercise is listed with a reason that no reachable environment provides. "I can't sign in to production" isn't one, and verification is never handed back to the person as a to-do.
+- `closing-out-a-design-doc` asks the evidence for a user-facing change to name the environment, auth states, roles and data checked, attach a screenshot of each changed state and the measurement behind each layout claim, and list what nobody exercised. "Implemented" now includes exercising the changed paths.
+- No server change needed.
+
 ## 0.19.0
 
 - Your agent can review a design doc. New skill `reviewing-a-design-doc`: the agent reads the doc with `get_design_doc` and `get_task_context`, reads the code the doc names when it is checked out, writes a few findings in the five AI review kinds with exact quotes, and uploads them in one `submit_ai_review` call. The review is labelled as the agent's, spends no AI credits, and cannot be discussed or re-run. The skill stays short on purpose and points to the ArchDocs reviewer for depth.

@@ -53,7 +53,7 @@ The brief's outcome, deviations and not-done fields must say the same things as 
 
 Write the evidence even when parts of the record can't be verified from where you are. Say for each claim whether it is verified (a linked pull request, CI, a computed criterion) or reported (a journal entry, the user's word), and list what nobody has checked yet under not done. An unverified record is still a record; an unwritten one helps no one.
 
-Screenshots help here (a dashboard after the change, a test run). Attach them as described in `writing-a-design-doc`.
+For a user-facing change, say how you exercised it, as `working-under-a-design-doc` describes in "Verify the change the way a user would". Name the environment (local, staging or production), the auth states and roles, and the data, and say what you saw. Attach a screenshot of each changed state, and the measurement behind each layout claim, as described in `writing-a-design-doc`. List each path nobody exercised, with the reason. A claim about production stays reported until someone checks it there. If the record shows a changed path nobody exercised and you can still run it, run it before writing the evidence instead of listing it.
 
 Then read the evidence variation's `requiredApprovals` from `get_design_doc`: with `features.approvals` off, make no readiness call; `0` means `mark_variation_ready`; above `0` means `request_design_doc_review`, never `mark_variation_ready` first. With approvals on, shipping fails until every required variation is ready or approved, the evidence included.
 
@@ -69,7 +69,7 @@ On `closedOut: true`, report the returned `status`, whether `shipsAutomatically`
 
 Preparing the record and marking the design doc shipped are two different acts. Assemble the record whenever the authorized outcome is reached, without being asked. In it, keep three states apart and say which one each piece of work is in:
 
-- **implemented**: the code exists and its checks pass
+- **implemented**: the code exists, its checks pass, and its changed paths were exercised in a running copy of the product
 - **merged**: the pull request landed on the main branch
 - **live**: running for its users, and checked there
 

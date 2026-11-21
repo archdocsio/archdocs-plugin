@@ -1,6 +1,6 @@
 ---
 name: working-under-a-design-doc
-description: Use when doing any task from an Archdocs design doc's plan, or any work on the change a design doc describes, including implementing, spikes, investigation, verification, live testing, research, reviewing or merging, even while another skill or tool drives the work. Also use after each commit, after each test run, when a subagent or delegated run (Codex, another agent) returns, when CI or a reviewer responds to a push, when you learn something that differs from the spec or plan, when a decision is made, when a pull request opens, when you stop with work unfinished, or when the user asks what's next on a design doc. Not for writing the spec or plan, or for shipping.
+description: Use when doing any task from an Archdocs design doc's plan, or any work on the change a design doc describes, including implementing, spikes, investigation, verification, live testing, research, reviewing or merging, even while another skill or tool drives the work. Also use after each commit, after each test run, when a subagent or delegated run (Codex, another agent) returns, when CI or a reviewer responds to a push, when you learn something that differs from the spec or plan, when a decision is made, when a pull request opens, before you report a change done or ask a person to check it, when you stop with work unfinished, or when the user asks what's next on a design doc. Not for writing the spec or plan, or for shipping.
 ---
 
 # Working under a design doc
@@ -71,7 +71,7 @@ A recorded reference says you reported using the guidance. Never describe it as 
 
 Read the boundary from the request and from standing authorization, in this order of reach:
 
-1. **Implementation verified**: the code is written, the relevant checks pass locally.
+1. **Implementation verified**: the code is written, the relevant checks pass locally, and you have exercised each changed path in a running copy of the product (see "Verify the change the way a user would").
 2. **Merge-ready**: pushed, CI green for the latest revision, review feedback addressed, evidence current.
 3. **Merged**: the pull request is merged. Only when the user authorized merging.
 4. **Deployed and verified**: live, and checked live. Only when the user authorized deploying.
@@ -79,6 +79,29 @@ Read the boundary from the request and from standing authorization, in this orde
 Once the work is merged and deployed, a doc with an authorized criteria baseline is closed out through `closing-out-a-design-doc`. For a type with `changeType.shipsAutomatically: true`, "Deployed and verified" ends at close-out: Archdocs does the verifying and the shipping, and your job is to leave the holds readable in the handoff.
 
 When the request names none and the plan has tasks, the boundary is merge-ready. Set it once and work to it; don't ask the user to confirm it again at each step. Committing, pushing and opening a pull request follow the user's and the host's rules: when you aren't authorized to push, the boundary is implementation verified, and say so. Merging and deploying always need authorization you can point to.
+
+## Verify the change the way a user would
+
+Passing tests and a smoke check show that the code runs. They don't show that the change works for the people who use it. Before you report a change done, at any boundary, use it yourself in a running copy of the product:
+
+- **Every changed path.** Cover each screen, command, endpoint or message the change touches, in every auth state and role it applies to (signed out and signed in, admin and member, owner and guest). A logged-out check says nothing about the signed-in screen.
+- **Realistic data.** Use real-length values (production-length tokens, names, URLs and lists), records that existed before the change, and empty states. Test fixtures are short and tidy, and real data isn't.
+- **Before and after.** For an edit, look at the state before, make the change the way a user does, then look at the result again, including after a reload.
+- **Measure layout, don't eyeball it.** For a claim such as "fits", "doesn't overflow" or "works on a phone", measure it: each element's width against its container, scroll width against client width, at the viewport sizes you name. A screenshot backs up a measurement but doesn't replace it.
+- **Check again after each change.** A commit after your check makes it stale for the paths that commit touches.
+
+Run it in the cheapest environment that runs the real code with realistic data. Usually that's a local build against a copy of a development database, with a test account you create in that copy. Use staging when a local build can't show the path. Follow the repository's own instructions for running the product (README, contributing guide, agent instructions). Never run the check against shared data you could damage, and never use someone else's credentials.
+
+Record what you saw. With a journal, add a `test` entry for each path that names the environment, the auth state or role, the data and the result. Upload screenshots or output with `attach_design_doc_file` and put the returned snippet in the entry's body. When the check finds a bug, record the finding, fix it, and check again before you report.
+
+List anything you couldn't exercise, with the reason. A reason is something no environment you can reach provides: a third-party service with no sandbox, a physical device, a production-only integration. "I can't sign in to production", "it needs the user's password" and "the user can click through it" aren't reasons when a local or staging run shows the same path. Verification is never a to-do you hand to the person. Don't end a report with "worth a click-through" or "please check the dialog".
+
+| Thought | Reality |
+| --- | --- |
+| "Tests pass and the page renders." | That covers the one path you opened, with fixture data. |
+| "I'll push and flag the gap." | A flagged gap is unfinished work. Run the check first. |
+| "It needs the user's login." | Create a test account in a local or staging copy. |
+| "The screenshot looks fine." | A screenshot at one width with short data hides overflow. Measure it. |
 
 ## When you learn something
 
