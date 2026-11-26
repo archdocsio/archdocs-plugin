@@ -69,6 +69,8 @@ When the plan needs a full procedure (a rehearsal or cutover runbook, a test pla
 
 If the user already has a plan file from another tool, don't rewrite it. Use `import_plan_file` with its content, its `source` (`claude-code`, `spec-kit`, `kiro` or `markdown`) and a brief written from it.
 
+When `get_design_doc` returns `features.tasks: true` and the server offers the task tools, ArchDocs turns checkboxes into tasks when you write or import a plan. Write one checkbox for each unit of work someone could claim. Let the server add the `[T-n]` stamps and `archdocs://task` links. If you copy a plan to another doc, copy the checkbox text without those stamps so the destination gets its own tasks. When the flag is false or missing, or the task tools are unavailable, write or import the plan with ordinary checkboxes as before.
+
 ## 6. Never invent
 
 Decisions, rejected alternatives and risks come from the user, the code, or the records you gathered in section 2. You may summarize, structure and point out gaps. You may not fill a gap with a plausible guess and present it as decided.
@@ -111,6 +113,8 @@ When `features.evidenceTracking` is on, call `set_planned_changes` with the obje
 ## 10. Editing an existing variation
 
 Read the current full text with `get_design_doc` first, then send the whole updated text. People co-edit design docs live in the app, and your write replaces the text, so work from what's there now, not from a copy you read earlier. Keep their changes.
+
+When `get_design_doc` returns `features.tasks: true` and the server offers the task tools, keep the task links it returned on any checkbox lines you retain when rewriting or amending a plan. Keep the link when you reword a line so the task keeps its number and history. Removing a checkbox line does not delete its task. It stays on the doc as not in the plan, and a person decides whether to drop it.
 
 A variation that is approved, or any document variation on a shipped design doc, is frozen. Don't try to write it. Tell the user a person has to open an amendment on that variation in the app and give the reason. Write the change only after they confirm the amendment is open. If the change came up during implementation, record it as a deviation instead (see `working-under-a-design-doc`).
 

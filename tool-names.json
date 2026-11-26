@@ -27,6 +27,7 @@
     "create_folder",
     "create_object",
     "create_supporting_doc",
+    "create_task",
     "decide_knowledge_item",
     "decide_proposed_object",
     "decide_review",
@@ -49,6 +50,7 @@
     "get_schema",
     "get_subgraph",
     "get_supporting_doc",
+    "get_task",
     "get_task_context",
     "get_verification_status",
     "import_design_doc",
@@ -85,6 +87,7 @@
     "list_stale_docs",
     "list_supporting_doc_revisions",
     "list_supporting_docs",
+    "list_tasks",
     "list_templates",
     "list_verification_connections",
     "mark_design_doc_shipped",
@@ -137,6 +140,7 @@
     "update_linear_proposal_item",
     "update_object",
     "update_supporting_doc",
+    "update_task",
     "validate_yaml",
     "write_design_doc_variation"
   ]

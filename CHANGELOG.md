@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.21.0
+
+- `working-under-a-design-doc` claims plan tasks for the user before starting, links Work Log entries to their task numbers, and marks tasks blocked with a reason or done once the work and evidence are recorded.
+- `writing-a-design-doc` writes one plan checkbox per claimable task and preserves the task links ArchDocs adds when the plan is saved.
+- `using-design-docs` lists open tasks in one design doc or across visible docs, including work assigned to you or to agents acting for you. When tasks are off or unavailable, the skills use plan checkboxes, handoffs and journal labels as before.
+- Adds `create_task`, `get_task`, `list_tasks` and `update_task` to the tool list.
+- Needs the ArchDocs server with design doc tasks (DD-0178). Release this version only after that server is live.
+
 ## 0.20.0
 
 - Agents verify changes the way a user would. "Implementation verified" in `working-under-a-design-doc` now means the agent used each changed path in a running copy of the product, not only that checks pass. A new section, "Verify the change the way a user would", covers every auth state and role the change touches, realistic data (real-length values, existing records, empty states), the before and after of edits, and layout claims measured against their container rather than eyeballed. The agent runs it in the cheapest environment that runs the real code, usually a local build on a copy of a development database with a test account it creates, and records a `test` entry per path with screenshots attached. Anything it couldn't exercise is listed with a reason that no reachable environment provides. "I can't sign in to production" isn't one, and verification is never handed back to the person as a to-do.

@@ -1,6 +1,6 @@
 ---
 name: using-design-docs
-description: Use when about to plan or start implementing a code change in a project connected to Archdocs, including fixing a bug, a regression or a report that something is broken or slow, when asked how part of a connected system should work or whether to build something, when planning or discussing an architecture change and deciding whether it needs an Archdocs design doc, an architecture decision record, an update to an existing diagram, or nothing, when a doc with criteria is merged and deployed and needs close-out, or when the user mentions design docs, specs, RFCs or ADRs.
+description: Use when about to plan or start implementing a code change in a project connected to Archdocs, including fixing a bug, a regression or a report that something is broken or slow, when asked how part of a connected system should work or whether to build something, when planning or discussing an architecture change and deciding whether it needs an Archdocs design doc, an architecture decision record, an update to an existing diagram, or nothing, when a doc with criteria is merged and deployed and needs close-out, when the user asks what's next or what's assigned to them in design docs, or when the user mentions design docs, specs, RFCs or ADRs.
 ---
 
 # Using design docs
@@ -183,6 +183,14 @@ Archdocs records the decision in the person's name, with their statement and you
 ## Feedback about Archdocs
 
 When the user asks to report a bug in Archdocs, request a feature or send the Archdocs team feedback, send it with `submit_feedback`: `kind` is `bug`, `idea` or `other`, and `message` is what they said, with what happened, what they expected and the steps for a bug. Pass `designDocId` when it's about a design doc. Send it only when they ask, never on your own initiative, and never include secrets or tokens. Tell them it was sent.
+
+## What's next or assigned to me
+
+If the user names a design doc, read it with `get_design_doc`. For a question across docs, use `list_design_docs` to find a visible doc in the organization and read it with `get_design_doc` to check the feature. If no docs are visible, say so.
+
+Only when `get_design_doc` returns `features.tasks: true` and the server offers `list_tasks`, call `list_tasks` with `status: ["OPEN", "IN_PROGRESS", "BLOCKED"]`. Pass `designDocId` for a named doc and omit it for a list across visible docs. For results across docs, use `nextCursor` as `cursor` if you need another page. For "what's on me", use `assignee: "me"` for the person's own work and a separate call with `agentsForMe: true` for work agents hold on their behalf.
+
+If the flag is false or missing, or the task tool is unavailable, read the latest handoff with `get_journal_handoff` when the doc has a journal and use the plan checkboxes to answer. For a question across docs, use the same records from the relevant visible docs.
 
 ## Next step
 
