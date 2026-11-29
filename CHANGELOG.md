@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.22.0
+
+- Per-space instructions. A space can add its own design doc instructions on top of the organization's: one general block and one per variation type. `writing-a-design-doc` follows `spaceInstructions.general` and each type's `spaceInstructions.text` from `get_design_doc` after the type's own instructions, and `working-under-a-design-doc` applies the space's additions for the journal. They add to the organization's rules and never replace them.
+- No new tools.
+- Needs the ArchDocs server with per-space instructions (DD-0181). Release this version only after that server is live.
+
 ## 0.21.0
 
 - `working-under-a-design-doc` claims plan tasks for the user before starting, links Work Log entries to their task numbers, and marks tasks blocked with a reason or done once the work and evidence are recorded.

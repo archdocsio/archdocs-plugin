@@ -33,7 +33,7 @@ Before you start the next step, record the last checkpoint:
 
 A run, its review and its test results can share one entry when nothing else happened in between. Don't record individual edits, file reads or routine commands: keeping the record readable is about what goes into an entry, not how few entries there are. Write a one-line summary someone can scan, pick the kind that matches, and put the detail in `body`.
 
-The journal type's instructions come first. When they say how often or what to record ("milestones only", "agents: one entry per task"), follow them instead of this rate. Instructions that only ask for meaningful checkpoints don't change it: for an agent, the checkpoints above are the meaningful ones.
+The journal type's instructions come first, together with the space's additions for it (`spaceInstructions` on the journal's entry in `get_design_doc` `types`, and the doc's `spaceInstructions.general`). When they say how often or what to record ("milestones only", "agents: one entry per task"), follow them instead of this rate. Instructions that only ask for meaningful checkpoints don't change it: for an agent, the checkpoints above are the meaningful ones.
 
 Where the plugin's hooks run, they remind you after a commit, after a subagent returns, and when you end a turn with checkpoints unrecorded. Don't wait for the reminder; it's a backstop.
 
