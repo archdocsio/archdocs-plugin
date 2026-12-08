@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.23.0
+
+- Inline hover citations for free-form notes, code references, or both. `writing-a-design-doc` documents how to author `[label](archdocs://cite/<key>)` inline citations with one trailing `archdocs-sources` JSON fence in design doc variations (`write_design_doc_variation`) and pages (`create_page`, `update_page`): info entries (`kind: "info"` with lowercase slug key, `title`, Markdown `body` with images excluded, optional `http(s)` `url`/`urlLabel`, and optional `code` array of pinned excerpts) alongside code entries (with optional `title`, `note`, `url` and `urlLabel`).
+- Adds page and wiki MCP tools (`list_pages`, `get_page`, `create_page`, `update_page`, `list_page_revisions`, `list_wikis`, `get_wiki`, `create_wiki`, `add_wiki_entry`, `move_wiki_entry`, `remove_wiki_entry`) to `tool-names.json`.
+- Syncs Claude Code, Codex and Cursor plugin manifests to `0.23.0`.
+- Needs the ArchDocs server with informational citations (DD-0186).
+
 ## 0.22.0
 
 - Per-space instructions. A space can add its own design doc instructions on top of the organization's: one general block and one per variation type. `writing-a-design-doc` follows `spaceInstructions.general` and each type's `spaceInstructions.text` from `get_design_doc` after the type's own instructions, and `working-under-a-design-doc` applies the space's additions for the journal. They add to the organization's rules and never replace them.

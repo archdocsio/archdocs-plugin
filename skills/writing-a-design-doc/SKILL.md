@@ -142,6 +142,17 @@ If `create_doc` refuses (the document limit is reached, the design doc is frozen
 
 For images (a sketch, a screenshot of a dashboard in the evidence), upload with `attach_design_doc_file` for small files or `request_design_doc_upload` then `complete_design_doc_upload` for large ones. Each returns a markdown snippet; put it in the variation text where the image belongs.
 
+### Inline citations
+
+When prose in a design doc variation (`write_design_doc_variation`) or a page (`create_page`, `update_page`) needs supporting detail without breaking the reading flow, use inline hover citations: put `[label](archdocs://cite/<key>)` inline in the sentence and collect the entries in one trailing `archdocs-sources` JSON fence (`{"sources":[...]}`) at the end of the markdown. Each entry renders as a numbered superscript that opens on hover or click, and appears in a collapsed Sources list at the foot of the document.
+
+A citation entry can hold free-form text, pinned code references, or both, and never includes images (any image markdown inside a citation body is stripped on render):
+
+- **Info entry (free-form note, with optional external link and optional code references)**: `{"kind":"info","key":"<lowercase-slug>","title":"...","body":"..."}` with optional `url` (`http://` or `https://`), `urlLabel`, and `code` (array of 1 to 10 objects `{repo, path, sha, startLine, endLine, lines, language?}`). Choose a unique lowercase slug key matching `^[a-z0-9][a-z0-9_-]{0,63}$` (for example `stripe-retry`).
+- **Code entry (pinned repository range, with optional note)**: `{"key":"<14-hex>","repo":"owner/repo","path":"...","sha":"...","startLine":1,"endLine":2,"lines":[...]}` with optional `language`, `title`, `note`, `url` and `urlLabel`. `key` is the 14-character lowercase hex cyrb53 hash of `repo`, `path`, lowercase `sha`, `startLine` and `endLine`.
+
+On `get_page`, code `lines` are omitted by default while info text stays intact; `update_page` restores omitted code lines when key, commit and range match the stored page. Keep every key unique within the document.
+
 ## 12. Ready or review
 
 As soon as a document variation is written and the user hasn't asked for more changes, read its `requiredApprovals` from `get_design_doc` and make exactly one call:
